@@ -160,9 +160,10 @@ while time < tend
         % calc & print statistics
         fprintf(outSTAT,'%20.12e\t%20.12e\t%20.12e\t%20.12e\t%20.12e\n',time,mean(u),std(u),mean(v),std(v));
 
-        % print 8 equally spaced 
-        fprintf(outCDim,'%20.12e\t%20.12e\t%20.12e\t%20.12e\t%20.12e\t%20.12e\t%20.12e\t%20.12e\n',u(1),u(33),u(65),u(97),u(129),u(161),u(193),u(225));
-        fprintf(outCDv, '%20.12e\t%20.12e\t%20.12e\t%20.12e\t%20.12e\t%20.12e\t%20.12e\t%20.12e\n',v(1),v(33),v(65),v(97),v(129),v(161),v(193),v(225));
+        % calc & print 8 equally spaced
+        idx = (N/8:N/8:N);
+        fprintf(outCDim,'%20.12e\t%20.12e\t%20.12e\t%20.12e\t%20.12e\t%20.12e\t%20.12e\t%20.12e\n',u(idx(1)),u(idx(2)),u(idx(3)),u(idx(4)),u(idx(5)),u(idx(6)),u(idx(7)),u(idx(8)));
+        fprintf(outCDv, '%20.12e\t%20.12e\t%20.12e\t%20.12e\t%20.12e\t%20.12e\t%20.12e\t%20.12e\n',v(idx(1)),v(idx(2)),v(idx(3)),v(idx(4)),v(idx(5)),v(idx(6)),v(idx(7)),v(idx(8)));
 
 
         % calc & print bifurcation diagram
